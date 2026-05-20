@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CursiveCraft — Free Cursive Text Generator Online</title>
+<meta name="description" content="Free cursive text generator with 15+ styles, bio builder, 50+ caption templates, animated writing, signature maker, Urdu support, image export and more.">
+<meta name="keywords" content="cursive text generator, cursive font, fancy text, Instagram bio cursive, aesthetic captions, signature generator, Urdu cursive, calligraphy">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="CursiveCraft — Free Cursive Text Generator">
+<meta property="og:description" content="15+ styles · Bio Builder · 50+ Captions · Animated Writing · Signature Maker · Urdu Support · 100% Free">
+<meta property="og:url" content="https://cheerful-gingersnap-596d5a.netlify.app/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CursiveCraft","description":"Free cursive text generator with bio builder, captions, animated writing, signatures and Urdu support.","url":"https://cheerful-gingersnap-596d5a.netlify.app/","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1209;--paper:#faf7f2;--cream:#f3ede3;--gold:#c9962a;--muted:#7a6e62;--border:#ddd5c8;--shadow:rgba(26,18,9,0.08);--card:#ffffff;--card2:#fdf9f4;--sage:#4a6741;--rust:#8b3a2a;}
+[data-theme="dark"]{--ink:#f0e8d8;--paper:#141210;--cream:#1e1a14;--gold:#e8c96a;--muted:#9a8e7a;--border:#2e2820;--shadow:rgba(0,0,0,0.4);--card:#1c1810;--card2:#201c16;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;overflow-x:hidden;transition:background .3s,color .3s;}
+nav{display:flex;align-items:center;justify-content:space-between;padding:.9rem 1.5rem;border-bottom:1px solid var(--border);background:var(--paper);position:sticky;top:0;z-index:200;backdrop-filter:blur(10px);}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:var(--ink);cursor:pointer;flex-shrink:0;}
+.logo span{color:var(--gold);font-style:italic;}
+.nav-center{display:flex;gap:3px;background:var(--cream);border:1px solid var(--border);border-radius:50px;padding:3px;overflow-x:auto;scrollbar-width:none;flex:1;margin:0 .8rem;}
+.nav-center::-webkit-scrollbar{display:none;}
+.nt{padding:5px 12px;border-radius:50px;border:none;background:transparent;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;color:var(--muted);cursor:pointer;white-space:nowrap;transition:all .2s;}
+.nt.active{background:var(--ink);color:var(--paper);}
+.nt:hover:not(.active){color:var(--ink);}
+.theme-btn{width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:var(--card);cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.page{display:none;animation:fi .3s ease;}
+.page.active{display:block;}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.hero{text-align:center;padding:2.5rem 1.5rem 1.5rem;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:600px;height:300px;background:radial-gradient(ellipse,rgba(201,150,42,.12) 0%,transparent 70%);pointer-events:none;}
+.htag{display:inline-block;font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,150,42,.4);border-radius:50px;padding:4px 14px;margin-bottom:.8rem;}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,5vw,3.4rem);font-weight:300;line-height:1.1;color:var(--ink);margin-bottom:.5rem;}
+.hero h1 em{font-style:italic;color:var(--gold);}
+.hero p{font-size:13px;color:var(--muted);max-width:560px;margin:0 auto .8rem;line-height:1.7;}
+.hstats{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;}
+.hstat strong{display:block;font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:var(--gold);}
+.hstat span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;}
+.wrap{max-width:920px;margin:0 auto;padding:0 1.2rem 5rem;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.3rem;margin-bottom:1rem;box-shadow:0 2px 10px var(--shadow);}
+.lbl{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:9px;display:flex;align-items:center;gap:8px;}
+.lbl span{flex:1;}
+.cc{font-size:10px;color:var(--border);}
+textarea.ti{width:100%;border:none;outline:none;font-family:'DM Sans',sans-serif;font-size:16px;color:var(--ink);background:transparent;resize:none;line-height:1.6;min-height:55px;}
+textarea.ti::placeholder{color:var(--border);}
+input.tii{width:100%;border:none;outline:none;font-family:'DM Sans',sans-serif;font-size:17px;color:var(--ink);background:transparent;}
+input.tii::placeholder{color:var(--border);}
+.sec{font-size:11px;font-weight:600;color:var(--ink);margin-bottom:.9rem;display:flex;align-items:center;gap:8px;letter-spacing:.05em;text-transform:uppercase;}
+.sec::after{content:'';flex:1;height:1px;background:var(--border);}
+.btn{padding:7px 15px;border-radius:8px;border:1px solid var(--border);background:transparent;font-size:12px;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .2s;color:var(--ink);}
+.btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.btn.pri{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.btn.pri:hover{opacity:.85;}
+.btn.gold{background:var(--gold);color:white;border-color:var(--gold);}
+.btn.sm{padding:5px 11px;font-size:11px;}
+.btn.cop{background:var(--sage);color:white;border-color:var(--sage);}
+.brow{display:flex;gap:7px;flex-wrap:wrap;}
+.pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:1rem;scrollbar-width:none;}
+.pills::-webkit-scrollbar{display:none;}
+.pill{flex-shrink:0;padding:6px 13px;border-radius:50px;border:1px solid var(--border);background:var(--card);font-size:12px;color:var(--muted);cursor:pointer;transition:all .2s;white-space:nowrap;font-family:'DM Sans',sans-serif;}
+.pill.active{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.pill:hover:not(.active){border-color:var(--gold);color:var(--ink);}
+.ogrid{display:grid;gap:8px;margin-bottom:1.3rem;}
+.oc{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:1rem 1.2rem;display:flex;align-items:center;gap:10px;transition:all .2s;}
+.oc:hover{border-color:var(--gold);transform:translateX(2px);}
+.oc.ft{border:2px solid var(--gold);background:rgba(201,150,42,.04);}
+.oct{font-size:20px;color:var(--ink);flex:1;word-break:break-all;line-height:1.4;}
+.ocn{font-size:9px;color:var(--muted);margin-top:3px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;}
+.oca{display:flex;gap:5px;flex-shrink:0;}
+.fb2{padding:5px 9px;border-radius:7px;border:1px solid var(--border);background:transparent;font-size:14px;cursor:pointer;transition:all .2s;}
+.fb2.on{background:rgba(201,150,42,.12);border-color:var(--gold);}
+/* canvas */
+.csec{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.3rem;margin-bottom:1rem;}
+.bgos{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:.9rem;}
+.bgo{width:32px;height:32px;border-radius:7px;border:2px solid transparent;cursor:pointer;transition:all .2s;}
+.bgo.active{border-color:var(--ink);transform:scale(1.1);}
+.crow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:.9rem;}
+.cg{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);}
+.cg input[type=range]{width:75px;accent-color:var(--gold);}
+.cg select{border:1px solid var(--border);border-radius:6px;padding:3px 7px;font-size:11px;background:var(--card);color:var(--ink);outline:none;}
+.cpk{width:26px;height:26px;border-radius:6px;border:1px solid var(--border);cursor:pointer;padding:0;}
+canvas#eC{border-radius:10px;max-width:100%;display:block;margin:0 auto;border:1px solid var(--border);}
+/* platform */
+.psec{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.3rem;margin-bottom:1rem;}
+.pmock{border-radius:11px;overflow:hidden;border:1px solid var(--border);}
+.ig-m{background:white;max-width:360px;margin:0 auto;font-family:-apple-system,sans-serif;}
+.ig-h{display:flex;align-items:center;gap:14px;padding:.9rem .9rem .4rem;}
+.ig-a{width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,#f09433,#dc2743,#bc1888);display:flex;align-items:center;justify-content:center;color:white;font-size:24px;flex-shrink:0;}
+.ig-u{font-size:14px;font-weight:600;color:#1a1a1a;margin-bottom:4px;}
+.ig-s{display:flex;gap:14px;font-size:11px;color:#1a1a1a;}
+.ig-st{text-align:center;}
+.ig-st span{display:block;font-weight:600;font-size:13px;}
+.ig-b{padding:.2rem .9rem .9rem;font-size:13px;line-height:1.5;color:#1a1a1a;}
+.ig-bt{font-size:14px;margin-bottom:3px;word-break:break-all;}
+.ig-bs{display:flex;gap:7px;padding:0 .9rem .9rem;}
+.ig-bn{flex:1;padding:6px;border-radius:8px;border:1px solid #dbdbdb;font-size:12px;font-weight:600;text-align:center;color:#1a1a1a;}
+.ig-bp{background:#0095f6;color:white;border:none;}
+.tw-m{background:white;max-width:360px;margin:0 auto;font-family:-apple-system,sans-serif;}
+.tw-c{height:90px;background:linear-gradient(135deg,#1da1f2,#0d8ecf);}
+.tw-a{width:64px;height:64px;border-radius:50%;background:#e1e8ed;border:4px solid white;margin:-32px 0 0 .9rem;display:flex;align-items:center;justify-content:center;font-size:22px;}
+.tw-i{padding:.4rem .9rem .9rem;}
+.tw-n{font-size:15px;font-weight:700;color:#0f1419;word-break:break-all;}
+.tw-h{font-size:12px;color:#536471;}
+.tw-b{font-size:13px;color:#0f1419;margin-top:6px;line-height:1.5;}
+.tt-m{background:#000;max-width:190px;margin:0 auto;border-radius:14px;overflow:hidden;position:relative;}
+.tt-bg{min-height:280px;background:linear-gradient(180deg,#1a1a2e,#0f3460);display:flex;flex-direction:column;justify-content:flex-end;padding:.9rem;padding-right:3.2rem;}
+.tt-u{color:white;font-size:13px;font-weight:700;margin-bottom:3px;word-break:break-all;}
+.tt-bi{color:rgba(255,255,255,.8);font-size:11px;line-height:1.4;}
+.tt-as{position:absolute;right:.7rem;bottom:3.5rem;display:flex;flex-direction:column;gap:.9rem;align-items:center;}
+.tt-ac{display:flex;flex-direction:column;align-items:center;gap:2px;color:white;font-size:9px;}
+.tt-ai{width:32px;height:32px;background:rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;}
+.fb-m{background:white;max-width:360px;margin:0 auto;font-family:-apple-system,sans-serif;}
+.fb-cv{height:110px;background:linear-gradient(135deg,#1877f2,#0d5fd6);}
+.fb-av{width:76px;height:76px;border-radius:50%;background:#e4e6eb;border:4px solid white;margin:-38px 0 0 .9rem;display:flex;align-items:center;justify-content:center;font-size:26px;}
+.fb-in{padding:.4rem .9rem .9rem;}
+.fb-nm{font-size:17px;font-weight:700;color:#1c1e21;word-break:break-all;margin-top:.3rem;}
+.fb-bi{font-size:12px;color:#606770;margin-top:3px;}
+/* bio builder */
+.bprev{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:1.2rem;min-height:90px;font-size:15px;line-height:1.9;color:var(--ink);word-break:break-all;margin-bottom:1rem;white-space:pre-wrap;}
+.brows{display:flex;flex-direction:column;gap:8px;margin-bottom:1rem;}
+.brow2{display:flex;gap:7px;align-items:center;background:var(--cream);border-radius:10px;padding:7px 10px;}
+.brow2 input{flex:1;border:none;outline:none;background:transparent;font-size:13px;color:var(--ink);font-family:'DM Sans',sans-serif;}
+.brow2 select{border:1px solid var(--border);border-radius:6px;padding:3px 6px;font-size:11px;background:var(--card);color:var(--ink);outline:none;max-width:100px;}
+.brd{background:transparent;border:none;cursor:pointer;color:var(--muted);font-size:16px;padding:0 3px;}
+.brd:hover{color:var(--rust);}
+.bemoji{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem;}
+.be{font-size:20px;cursor:pointer;padding:4px;border-radius:6px;transition:background .15s;}
+.be:hover{background:var(--cream);}
+.bsep{padding:5px 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);font-size:14px;cursor:pointer;transition:all .2s;color:var(--ink);}
+.bsep:hover{border-color:var(--gold);}
+.btgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;}
+.btpl{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:.9rem;cursor:pointer;transition:all .2s;font-size:13px;line-height:1.8;color:var(--ink);white-space:pre-wrap;word-break:break-all;}
+.btpl:hover{border-color:var(--gold);transform:translateY(-1px);}
+.btag{font-size:9px;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;font-weight:600;}
+/* captions */
+.csection{max-width:920px;margin:0 auto;padding:0 1.2rem 5rem;}
+.ccats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.2rem;}
+.ccat{padding:6px 14px;border-radius:50px;border:1px solid var(--border);background:var(--card);font-size:12px;cursor:pointer;color:var(--muted);transition:all .2s;font-family:'DM Sans',sans-serif;}
+.ccat.active{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;}
+.ccard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.1rem;transition:all .2s;}
+.ccard:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 6px 20px var(--shadow);}
+.ctag{font-size:9px;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;font-weight:600;margin-bottom:6px;}
+.ctxt{font-size:16px;color:var(--ink);line-height:1.7;margin-bottom:8px;word-break:break-all;}
+/* animated */
+.asection{max-width:920px;margin:0 auto;padding:0 1.2rem 5rem;}
+canvas#aC{display:block;max-width:100%;margin:0 auto;}
+/* signature */
+.swrap{max-width:920px;margin:0 auto;padding:0 1.2rem 5rem;}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-bottom:1.2rem;}
+.scard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem;text-align:center;transition:all .2s;}
+.scard:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 6px 20px var(--shadow);}
+.scard canvas{max-width:100%;height:76px;display:block;margin:0 auto;}
+.scn{font-size:9px;color:var(--muted);margin-top:7px;text-transform:uppercase;letter-spacing:.08em;}
+.sacts{display:flex;gap:6px;justify-content:center;margin-top:8px;}
+.clrow{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:1rem;}
+.cdot{width:28px;height:28px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:all .2s;}
+.cdot.active{border-color:var(--ink);transform:scale(1.15);}
+/* wordmix */
+.mwrap{max-width:920px;margin:0 auto;padding:0 1.2rem 5rem;}
+.wtoks{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:1rem;}
+.wt{padding:7px 12px;border-radius:9px;border:1px solid var(--border);background:var(--card);cursor:pointer;transition:all .2s;position:relative;}
+.wt:hover{border-color:var(--gold);}
+.wtt{font-size:16px;color:var(--ink);display:block;}
+.wts{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;display:block;margin-top:1px;}
+.wsp{position:absolute;top:100%;left:0;z-index:50;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:5px;box-shadow:0 8px 24px var(--shadow);display:none;min-width:155px;margin-top:3px;max-height:200px;overflow-y:auto;}
+.wsp.open{display:block;}
+.wspo{padding:5px 10px;border-radius:6px;font-size:12px;cursor:pointer;color:var(--ink);}
+.wspo:hover{background:var(--cream);}
+.mprev{font-size:22px;color:var(--ink);background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem;line-height:1.6;word-break:break-all;margin-bottom:1rem;min-height:70px;}
+/* urdu */
+.uwrap{max-width:920px;margin:0 auto;padding:0 1.2rem 5rem;}
+.uin{direction:rtl;font-size:20px;width:100%;border:none;outline:none;font-family:serif;color:var(--ink);background:transparent;resize:none;min-height:55px;line-height:1.8;}
+.uout{font-size:26px;direction:rtl;text-align:right;line-height:2;color:var(--ink);word-break:break-all;cursor:pointer;padding:.3rem 0;}
+.ustyls{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:1rem;}
+.usty{padding:6px 13px;border-radius:8px;border:1px solid var(--border);background:var(--card);font-size:12px;cursor:pointer;color:var(--muted);transition:all .2s;}
+.usty.active{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+/* lists */
+.lgrid{display:grid;gap:7px;}
+.li2{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.85rem 1.2rem;display:flex;align-items:center;gap:10px;transition:border-color .2s;}
+.li2:hover{border-color:var(--gold);}
+.lt{font-size:18px;color:var(--ink);flex:1;word-break:break-all;}
+.lm{font-size:10px;color:var(--muted);margin-top:2px;}
+/* about */
+.awrap{max-width:700px;margin:0 auto;padding:0 1.2rem 5rem;}
+.acard{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.8rem;margin-bottom:1rem;}
+.acard h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:400;color:var(--ink);margin-bottom:.7rem;}
+.acard p,.acard li{font-size:13px;color:var(--muted);line-height:1.8;}
+.acard ul{list-style:none;padding:0;}
+.acard li{padding:4px 0 4px 1.2rem;position:relative;}
+.acard li::before{content:'✦';position:absolute;left:0;color:var(--gold);font-size:9px;top:7px;}
+.fqi{border-bottom:1px solid var(--border);padding:.9rem 0;}
+.fqi:last-child{border-bottom:none;}
+.fqq{font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:8px;}
+.fqq::after{content:'＋';color:var(--gold);font-size:17px;flex-shrink:0;transition:transform .2s;}
+.fqi.open .fqq::after{transform:rotate(45deg);}
+.fqa{font-size:12px;color:var(--muted);line-height:1.8;max-height:0;overflow:hidden;transition:max-height .3s,padding .3s;}
+.fqi.open .fqa{max-height:300px;padding-top:.7rem;}
+.empty{text-align:center;padding:3rem 2rem;color:var(--muted);}
+.empty .em{font-size:2.5rem;margin-bottom:.8rem;}
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--paper);padding:9px 20px;border-radius:50px;font-size:12px;opacity:0;transition:all .3s;z-index:999;pointer-events:none;white-space:nowrap;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+@media(max-width:640px){
+  nav{padding:.7rem .8rem;}
+  .nav-center{margin:0 .5rem;}
+  .nt{padding:4px 9px;font-size:10px;}
+  .hero{padding:1.8rem .9rem 1.2rem;}
+  .wrap,.swrap,.mwrap,.csection,.asection,.awrap,.uwrap{padding:0 .9rem 4rem;}
+  .oct{font-size:17px;}
+  .cgrid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo" onclick="showPage('generator')">Cursive<span>Craft</span></div>
+  <div class="nav-center">
+    <button class="nt active" onclick="showPage('generator')">Generator</button>
+    <button class="nt" onclick="showPage('biobuilder')">Bio Builder</button>
+    <button class="nt" onclick="showPage('captions')">Captions</button>
+    <button class="nt" onclick="showPage('animated')">Animated</button>
+    <button class="nt" onclick="showPage('signature')">Signature</button>
+    <button class="nt" onclick="showPage('wordmix')">Word Mix</button>
+    <button class="nt" onclick="showPage('urdu')">اردو</button>
+    <button class="nt" onclick="showPage('favorites')">★ Saved</button>
+    <button class="nt" onclick="showPage('history')">History</button>
+    <button class="nt" onclick="showPage('about')">About</button>
+  </div>
+  <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
+</nav>
+
+<!-- GENERATOR -->
+<div class="page active" id="page-generator">
+  <div class="hero">
+    <div class="htag">✦ World's Most Complete Cursive Tool</div>
+    <h1>Turn Words Into <em>Art</em></h1>
+    <p>15+ styles · Bio Builder · 50+ Captions · Animated Writing · Signature Maker · Urdu · 100% Free</p>
+    <div class="hstats">
+      <div class="hstat"><strong>15+</strong><span>Styles</span></div>
+      <div class="hstat"><strong>50+</strong><span>Captions</span></div>
+      <div class="hstat"><strong>10</strong><span>Pages</span></div>
+      <div class="hstat"><strong>∞</strong><span>Free</span></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="card">
+      <div class="lbl"><span>✦ Your Text</span><span class="cc" id="cc">0/300</span></div>
+      <textarea class="ti" id="mainInput" rows="2" maxlength="300" placeholder="Type anything — name, quote, bio, caption..."></textarea>
+    </div>
+    <div class="brow" style="margin-bottom:1rem;">
+      <button class="btn sm" onclick="setEx('Hello Beautiful World')">Example 1</button>
+      <button class="btn sm" onclick="setEx('Love & Light')">Example 2</button>
+      <button class="btn sm" onclick="setEx('Follow Your Dreams')">Example 3</button>
+      <button class="btn sm" onclick="setEx('Pakistan Zindabad 🇵🇰')">Pakistan</button>
+      <button class="btn sm" onclick="document.getElementById('mainInput').value='';uCC();rOut();">✕ Clear</button>
+      <button class="btn sm" onclick="copyAll()">📋 Copy All</button>
+      <button class="btn sm" onclick="shareTxt()">↗ Share</button>
+    </div>
+    <div class="card">
+      <div class="sec">Text Effects</div>
+      <div class="brow" id="effRow">
+        <button class="pill active" onclick="setEff('none',this)">None</button>
+        <button class="pill" onclick="setEff('reverse',this)">↩ Reverse</button>
+        <button class="pill" onclick="setEff('flip',this)">🔄 Flip</button>
+        <button class="pill" onclick="setEff('spaces',this)">S p a c e d</button>
+        <button class="pill" onclick="setEff('zalgo',this)">Z̷a̵l̸g̷o</button>
+        <button class="pill" onclick="setEff('bubble',this)">Ⓑ Bubble</button>
+        <button class="pill" onclick="setEff('small',this)">ˢᵐᵃˡˡ</button>
+        <button class="pill" onclick="setEff('wide',this)">Ｗｉｄｅ</button>
+      </div>
+    </div>
+    <div class="pills" id="stylePills"></div>
+    <div class="sec">All 15 Styles — Click ☆ to Save</div>
+    <div class="ogrid" id="outputGrid"></div>
+    <div class="csec">
+      <div class="sec">Download as Image</div>
+      <div class="crow">
+        <div class="cg">Size <input type="range" min="16" max="80" value="38" id="fontSize" oninput="drawC()"> <span id="fsv">38</span>px</div>
+        <div class="cg">Text <input type="color" class="cpk" id="textColor" value="#1a1209" oninput="drawC()"></div>
+        <div class="cg">Style <select id="cSty" onchange="drawC()">
+          <option value="0">Script</option><option value="1">Bold Script</option><option value="2">Double-struck</option>
+          <option value="3">Fraktur</option><option value="4">Monospace</option><option value="5">Italic</option>
+        </select></div>
+        <div class="cg">Canvas <select id="cW" onchange="drawC()">
+          <option value="800">Wide 800px</option><option value="600">Square 600px</option><option value="400">Story 400px</option>
+        </select></div>
+      </div>
+      <div class="bgos" id="bgOs">
+        <div class="bgo active" style="background:#faf7f2;border:1px solid #ddd" onclick="setBg(this,'#faf7f2')"></div>
+        <div class="bgo" style="background:#fff;border:1px solid #ddd" onclick="setBg(this,'#ffffff')"></div>
+        <div class="bgo" style="background:#1a1209" onclick="setBg(this,'#1a1209')"></div>
+        <div class="bgo" style="background:linear-gradient(135deg,#c9962a,#e8c96a)" onclick="setBg(this,'grad-gold')"></div>
+        <div class="bgo" style="background:linear-gradient(135deg,#f472b6,#fb7185)" onclick="setBg(this,'grad-rose')"></div>
+        <div class="bgo" style="background:linear-gradient(135deg,#38bdf8,#818cf8)" onclick="setBg(this,'grad-sky')"></div>
+        <div class="bgo" style="background:linear-gradient(135deg,#4a6741,#6b9e61)" onclick="setBg(this,'grad-forest')"></div>
+        <div class="bgo" style="background:linear-gradient(135deg,#1e1b4b,#312e81)" onclick="setBg(this,'grad-night')"></div>
+        <div class="bgo" style="background:linear-gradient(135deg,#7f1d1d,#dc2626)" onclick="setBg(this,'grad-fire')"></div>
+        <div class="bgo" style="background:linear-gradient(135deg,#134e4a,#0d9488)" onclick="setBg(this,'grad-teal')"></div>
+      </div>
+      <canvas id="eC" width="800" height="280"></canvas>
+      <div class="brow" style="margin-top:.8rem;">
+        <button class="btn pri" onclick="dlC('png')">⬇ PNG</button>
+        <button class="btn" onclick="dlC('jpg')">⬇ JPG</button>
+        <button class="btn" onclick="cpImg()">📋 Copy Image</button>
+      </div>
+    </div>
+    <div class="psec">
+      <div class="sec">Platform Preview</div>
+      <div class="brow" style="margin-bottom:1rem;">
+        <button class="pill active" onclick="showPlat('ig',this)">📸 Instagram</button>
+        <button class="pill" onclick="showPlat('tw',this)">𝕏 Twitter</button>
+        <button class="pill" onclick="showPlat('tt',this)">🎵 TikTok</button>
+        <button class="pill" onclick="showPlat('fb',this)">👤 Facebook</button>
+      </div>
+      <div class="pmock" id="platMock"></div>
+    </div>
+  </div>
+</div>
+
+<!-- BIO BUILDER -->
+<div class="page" id="page-biobuilder">
+  <div class="hero">
+    <div class="htag">✦ Bio Builder</div>
+    <h1>Build Your Perfect <em>Bio</em></h1>
+    <p>Add cursive lines · Pick styles · Insert emojis · Add separators · Copy in one click</p>
+  </div>
+  <div class="wrap">
+    <div class="card">
+      <div class="sec">Live Bio Preview</div>
+      <div class="bprev" id="bioPreview">Your bio will appear here...</div>
+      <div class="brow">
+        <button class="btn pri" onclick="copyBio()">📋 Copy Full Bio</button>
+        <button class="btn" onclick="shareBio()">↗ Share</button>
+        <button class="btn sm" onclick="clearBio()">✕ Clear</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="sec">Bio Lines</div>
+      <div class="brows" id="bioRows"></div>
+      <button class="btn sm" onclick="addBioRow()">+ Add Line</button>
+    </div>
+    <div class="card">
+      <div class="sec">Separators — Click to Insert into Last Line</div>
+      <div class="brow" style="flex-wrap:wrap;gap:6px;">
+        <span class="bsep" onclick="insSep(' · ')"> · </span>
+        <span class="bsep" onclick="insSep(' | ')"> | </span>
+        <span class="bsep" onclick="insSep(' ✦ ')"> ✦ </span>
+        <span class="bsep" onclick="insSep(' ❁ ')"> ❁ </span>
+        <span class="bsep" onclick="insSep(' ◆ ')"> ◆ </span>
+        <span class="bsep" onclick="insSep(' ★ ')"> ★ </span>
+        <span class="bsep" onclick="insSep(' ♡ ')"> ♡ </span>
+        <span class="bsep" onclick="insSep(' ∞ ')"> ∞ </span>
+        <span class="bsep" onclick="insSep(' ✿ ')"> ✿ </span>
+        <span class="bsep" onclick="insSep('\n')">↵ New Line</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="sec">Quick Emojis</div>
+      <div class="bemoji">
+        ✨🌙🌿🦋🌸🌺🌻💫⭐🌟💎💜💙❤️🖤🤍🌈🦄🍀🌊🔮🎨✍️📚🎵🌍🇵🇰💪🙏🌱🌹🌷💐🦚🌛⚡🔥💧🏔️🍓
+      </div>
+    </div>
+    <div class="card">
+      <div class="sec">Bio Templates — Click to Load</div>
+      <div class="btgrid" id="bioTemplates"></div>
+    </div>
+  </div>
+</div>
+
+<!-- CAPTIONS -->
+<div class="page" id="page-captions">
+  <div class="hero">
+    <div class="htag">✦ Caption Templates</div>
+    <h1>50+ Aesthetic <em>Captions</em></h1>
+    <p>Ready-made cursive captions for Instagram, WhatsApp, TikTok · Copy in one click</p>
+  </div>
+  <div class="csection">
+    <div class="card">
+      <div class="lbl"><span>Search captions</span></div>
+      <input type="text" style="width:100%;border:none;outline:none;font-size:14px;color:var(--ink);background:transparent;font-family:'DM Sans',sans-serif;" placeholder="Type to search..." id="capSearch" oninput="rCaps()">
+    </div>
+    <div class="ccats" id="capCats"></div>
+    <div class="cgrid" id="capGrid"></div>
+  </div>
+</div>
+
+<!-- ANIMATED -->
+<div class="page" id="page-animated">
+  <div class="hero">
+    <div class="htag">✦ Animated Writing</div>
+    <h1>Watch Your Text <em>Come Alive</em></h1>
+    <p>Letters appear one by one like real handwriting · Record your screen for TikTok & Reels</p>
+  </div>
+  <div class="asection">
+    <div class="card">
+      <div class="lbl"><span>Text to animate</span></div>
+      <input class="tii" type="text" id="animInput" value="Hello World" placeholder="Type here...">
+    </div>
+    <div class="card">
+      <div class="sec">Settings</div>
+      <div class="crow">
+        <div class="cg">Style <select id="aSty"><option value="0">Script</option><option value="1">Bold Script</option><option value="3">Fraktur</option><option value="5">Italic</option></select></div>
+        <div class="cg">Size <input type="range" min="20" max="80" value="48" id="aSize" oninput="document.getElementById('aSzV').textContent=this.value"> <span id="aSzV">48</span>px</div>
+        <div class="cg">Color <input type="color" class="cpk" id="aColor" value="#1a1209"></div>
+        <div class="cg">Speed <input type="range" min="20" max="200" value="80" id="aSpeed" style="width:80px;accent-color:var(--gold)"> <span id="aSpLbl" style="font-size:11px">Fast</span></div>
+      </div>
+      <div class="bgos" id="aBgOs">
+        <div class="bgo active" style="background:#faf7f2;border:1px solid #ddd" onclick="setABg(this,'#faf7f2')"></div>
+        <div class="bgo" style="background:#fff;border:1px solid #ddd" onclick="setABg(this,'#ffffff')"></div>
+        <div class="bgo" style="background:#1a1209" onclick="setABg(this,'#1a1209')"></div>
+        <div class="bgo" style="background:linear-gradient(135deg,#c9962a,#e8c96a)" onclick="setABg(this,'grad-gold')"></div>
+        <div class="bgo" style="background:linear-gradient(135deg,#f472b6,#fb7185)" onclick="setABg(this,'grad-rose')"></div>
+        <div class="bgo" style="background:linear-gradient(135deg,#1e1b4b,#312e81)" onclick="setABg(this,'grad-night')"></div>
+        <div class="bgo" style="background:linear-gradient(135deg,#134e4a,#0d9488)" onclick="setABg(this,'grad-teal')"></div>
+      </div>
+    </div>
+    <div class="card" style="padding:.5rem;">
+      <canvas id="aC" width="700" height="220"></canvas>
+    </div>
+    <div class="brow" style="margin-bottom:1rem;">
+      <button class="btn pri" onclick="startAnim()">▶ Play</button>
+      <button class="btn" onclick="stopAnim()">■ Stop</button>
+      <button class="btn" onclick="resetAnim()">↺ Reset</button>
+      <button class="btn" onclick="dlFrame()">⬇ Download Frame</button>
+    </div>
+    <div class="card" style="background:rgba(201,150,42,.06);border-color:rgba(201,150,42,.3);">
+      <p style="font-size:13px;color:var(--muted);line-height:1.7;">💡 <strong style="color:var(--ink)">Tip:</strong> Press Play, then use your phone's screen recorder to capture the animation. Post it on TikTok or Instagram Reels — people love watching cursive being written!</p>
+    </div>
+  </div>
+</div>
+
+<!-- SIGNATURE -->
+<div class="page" id="page-signature">
+  <div class="hero">
+    <div class="htag">✦ Signature Generator</div>
+    <h1>Your Digital <em>Signature</em></h1>
+    <p>10 unique signature styles · Download as PNG · 100% Free</p>
+  </div>
+  <div class="swrap">
+    <div class="card"><div class="lbl"><span>Your name</span></div><input class="tii" type="text" id="sigInput" placeholder="Your full name..." oninput="rSigs()" value="Your Name"></div>
+    <div class="card">
+      <div class="sec">Ink Color</div>
+      <div class="clrow">
+        <div class="cdot active" style="background:#1a1209" onclick="setSigC('#1a1209',this)"></div>
+        <div class="cdot" style="background:#1e3a8a" onclick="setSigC('#1e3a8a',this)"></div>
+        <div class="cdot" style="background:#7f1d1d" onclick="setSigC('#7f1d1d',this)"></div>
+        <div class="cdot" style="background:#134e4a" onclick="setSigC('#134e4a',this)"></div>
+        <div class="cdot" style="background:#c9962a" onclick="setSigC('#c9962a',this)"></div>
+        <div class="cdot" style="background:#4a044e" onclick="setSigC('#4a044e',this)"></div>
+        <div class="cdot" style="background:#be123c" onclick="setSigC('#be123c',this)"></div>
+      </div>
+    </div>
+    <div class="sgrid" id="sigGrid"></div>
+  </div>
+</div>
+
+<!-- WORD MIX -->
+<div class="page" id="page-wordmix">
+  <div class="hero">
+    <div class="htag">✦ Word Mix</div>
+    <h1>Mix <em>Every Word</em> Differently</h1>
+    <p>Click any word to assign a unique style — no other tool does this</p>
+  </div>
+  <div class="mwrap">
+    <div class="card"><div class="lbl"><span>Your text</span></div><textarea class="ti" id="mixInput" rows="2" placeholder="Type multiple words..." oninput="rToks()">Hello Beautiful World</textarea></div>
+    <div class="wtoks" id="wordToks"></div>
+    <div class="sec">Mixed Preview</div>
+    <div class="mprev" id="mixPrev"></div>
+    <div class="brow">
+      <button class="btn pri" onclick="cpMix()">📋 Copy</button>
+      <button class="btn" onclick="randMix()">🎲 Randomize</button>
+      <button class="btn sm" onclick="wordStyles={};rToks()">↺ Reset</button>
+    </div>
+  </div>
+</div>
+
+<!-- URDU -->
+<div class="page" id="page-urdu">
+  <div class="hero">
+    <div class="htag">✦ اردو کرسیو جنریٹر</div>
+    <h1>Urdu <em>Nastaliq</em> Styles</h1>
+    <p>The only cursive generator with Urdu & Arabic support · Works on WhatsApp, Instagram, Facebook</p>
+  </div>
+  <div class="uwrap">
+    <div class="card"><div class="lbl"><span>اردو متن لکھیں</span></div><textarea class="uin" id="urduIn" rows="3" placeholder="یہاں اردو میں لکھیں..." oninput="rUrdu()">خوبصورت الفاظ</textarea></div>
+    <div class="card">
+      <div class="sec">Decoration Style</div>
+      <div class="ustyls">
+        <button class="usty active" onclick="setUSty('plain',this)">سادہ Plain</button>
+        <button class="usty" onclick="setUSty('stars',this)">✦ Stars</button>
+        <button class="usty" onclick="setUSty('gems',this)">◆ Gems</button>
+        <button class="usty" onclick="setUSty('flowers',this)">❁ Flowers</button>
+        <button class="usty" onclick="setUSty('brackets',this)">《》Brackets</button>
+        <button class="usty" onclick="setUSty('crowns',this)">♛ Crowns</button>
+        <button class="usty" onclick="setUSty('dots',this)">• Dots •</button>
+      </div>
+    </div>
+    <div class="card"><div class="lbl"><span>Output — Click to Copy</span></div><div class="uout" id="uOut" onclick="cpU('uOut')" title="Click to copy"></div></div>
+    <div class="card"><div class="lbl"><span>Bracket Style — Click to Copy</span></div><div class="uout" id="uOut2" onclick="cpU('uOut2')" title="Click to copy" style="font-size:20px;"></div></div>
+  </div>
+</div>
+
+<!-- FAVORITES -->
+<div class="page" id="page-favorites">
+  <div class="hero">
+    <div class="htag">✦ Saved</div>
+    <h1>Your <em>Starred</em> Texts</h1>
+    <p>Click ☆ on any style to save it here</p>
+  </div>
+  <div class="wrap" style="padding-bottom:5rem;"><div class="lgrid" id="favGrid"></div></div>
+</div>
+
+<!-- HISTORY -->
+<div class="page" id="page-history">
+  <div class="hero">
+    <div class="htag">✦ History</div>
+    <h1>Copy <em>History</em></h1>
+    <p>Auto-saved — last 100 items</p>
+  </div>
+  <div class="wrap" style="padding-bottom:5rem;">
+    <div class="brow" style="margin-bottom:1rem;"><button class="btn sm" onclick="if(confirm('Clear all?')){hist=[];saveD();rHist();}">🗑 Clear All</button></div>
+    <div class="lgrid" id="histGrid"></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="page" id="page-about">
+  <div class="hero">
+    <div class="htag">✦ About</div>
+    <h1>Built for <em>Creators</em></h1>
+    <p>The most complete free cursive tool — no ads, no signup, no limits</p>
+  </div>
+  <div class="awrap">
+    <div class="acard">
+      <h3>What is CursiveCraft?</h3>
+      <p>CursiveCraft converts your text into beautiful Unicode cursive styles that work on any platform — Instagram, TikTok, Twitter, WhatsApp, Facebook, Discord and more.</p>
+      <p style="margin-top:.6rem;">It has features no other cursive tool offers: Bio Builder, 50+ caption templates, animated writing, signature generator, word-mix, Urdu support and dark mode.</p>
+    </div>
+    <div class="acard">
+      <h3>All Features</h3>
+      <ul>
+        <li>15+ Unicode cursive styles</li>
+        <li>Bio Builder — build complete Instagram/TikTok bios</li>
+        <li>50+ Caption Templates — 9 categories with search</li>
+        <li>Animated Writing — letter-by-letter animation for TikTok/Reels</li>
+        <li>Download as PNG or JPG — 10 background options</li>
+        <li>10 Signature styles — download PNG with color choices</li>
+        <li>Word Mix — different style per word</li>
+        <li>8 Text effects — Flip, Reverse, Zalgo, Bubble, Small caps etc.</li>
+        <li>Platform Preview — Instagram, Twitter, TikTok, Facebook</li>
+        <li>Urdu/Arabic with 7 decoration styles</li>
+        <li>Save favorites · Copy history · Dark mode · Mobile friendly · 100% Free</li>
+      </ul>
+    </div>
+    <div class="acard">
+      <h3>FAQ</h3>
+      <div class="fqi"><div class="fqq" onclick="this.closest('.fqi').classList.toggle('open')">Why does cursive work on Instagram/WhatsApp?</div><div class="fqa">These are Unicode characters, not fonts. Unicode is a universal standard every device supports — so your cursive text works anywhere normal text works.</div></div>
+      <div class="fqi"><div class="fqq" onclick="this.closest('.fqi').classList.toggle('open')">Is CursiveCraft free?</div><div class="fqa">Yes, 100% free forever. No signup, no subscription, no ads. Every feature on this site is completely free.</div></div>
+      <div class="fqi"><div class="fqq" onclick="this.closest('.fqi').classList.toggle('open')">Can I use this on mobile?</div><div class="fqa">Yes! CursiveCraft is fully mobile-responsive. Type, copy, and paste directly into Instagram, TikTok or WhatsApp on your phone.</div></div>
+      <div class="fqi"><div class="fqq" onclick="this.closest('.fqi').classList.toggle('open')">Does it support Urdu?</div><div class="fqa">Yes — one of the only cursive tools with Urdu support. The Urdu page supports 7 decoration styles that work on WhatsApp and Instagram.</div></div>
+      <div class="fqi"><div class="fqq" onclick="this.closest('.fqi').classList.toggle('open')">Why do some characters not convert?</div><div class="fqa">Unicode cursive covers a-z and A-Z letters only. Numbers and symbols may not have cursive equivalents — this is a Unicode limitation, not our tool.</div></div>
+    </div>
+    <div class="acard" style="text-align:center;">
+      <p style="font-size:13px;color:var(--muted);">Made with ✦ · Free forever · No ads · No signup</p>
+      <div class="brow" style="justify-content:center;margin-top:1rem;">
+        <button class="btn" onclick="shareApp()">↗ Share CursiveCraft</button>
+        <button class="btn pri" onclick="showPage('generator')">✦ Start Generating</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// UNICODE MAPS
+const SU=[0x1D49C,0x0212C,0x1D49E,0x1D49F,0x02130,0x02131,0x1D4A2,0x0210B,0x02110,0x1D4A5,0x1D4A6,0x02112,0x02133,0x1D4A9,0x1D4AA,0x1D4AB,0x1D4AC,0x0211B,0x1D4AE,0x1D4AF,0x1D4B0,0x1D4B1,0x1D4B2,0x1D4B3,0x1D4B4,0x1D4B5];
+const SL=[0x1D4B6,0x1D4B7,0x1D4B8,0x1D4B9,0x0212F,0x1D4BB,0x0210A,0x1D4BD,0x1D4BE,0x1D4BF,0x1D4C0,0x1D4C1,0x1D4C2,0x1D4C3,0x02134,0x1D4C5,0x1D4C6,0x1D4C7,0x1D4C8,0x1D4C9,0x1D4CA,0x1D4CB,0x1D4CC,0x1D4CD,0x1D4CE,0x1D4CF];
+const DU=[0x1D538,0x1D539,0x02102,0x1D53B,0x1D53C,0x1D53D,0x1D53E,0x0210D,0x1D540,0x1D541,0x1D542,0x1D543,0x1D544,0x02115,0x1D546,0x02119,0x0211A,0x0211D,0x1D54A,0x1D54B,0x1D54C,0x1D54D,0x1D54E,0x1D54F,0x1D550,0x02124];
+const FU=[0x1D504,0x1D505,0x0212D,0x1D507,0x1D508,0x1D509,0x1D50A,0x0210C,0x02111,0x1D50D,0x1D50E,0x1D50F,0x1D510,0x1D511,0x1D512,0x1D513,0x1D514,0x0211C,0x1D516,0x1D517,0x1D518,0x1D519,0x1D51A,0x1D51B,0x1D51C,0x02128];
+const BU='ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏ',BL='ⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩ';
+const SM={a:'ᵃ',b:'ᵇ',c:'ᶜ',d:'ᵈ',e:'ᵉ',f:'ᶠ',g:'ᵍ',h:'ʰ',i:'ⁱ',j:'ʲ',k:'ᵏ',l:'ˡ',m:'ᵐ',n:'ⁿ',o:'ᵒ',p:'ᵖ',r:'ʳ',s:'ˢ',t:'ᵗ',u:'ᵘ',v:'ᵛ',w:'ʷ',x:'ˣ',y:'ʸ',z:'ᶻ',A:'ᴬ',B:'ᴮ',D:'ᴰ',E:'ᴱ',G:'ᴳ',H:'ᴴ',I:'ᴵ',J:'ᴶ',K:'ᴷ',L:'ᴸ',M:'ᴹ',N:'ᴺ',O:'ᴼ',P:'ᴾ',R:'ᴿ',T:'ᵀ',U:'ᵁ',W:'ᵂ'};
+const FM={a:'ɐ',b:'q',c:'ɔ',d:'p',e:'ǝ',f:'ɟ',g:'ɓ',h:'ɥ',i:'ı',j:'ɾ',k:'ʞ',m:'ɯ',n:'u',o:'o',p:'d',q:'b',r:'ɹ',t:'ʇ',u:'n',v:'ʌ',w:'ʍ',x:'x',y:'ʎ',z:'z'};
+function cp(n){return String.fromCodePoint(n);}
+function mc(c,s){
+  const u=c.charCodeAt(0)-65,l=c.charCodeAt(0)-97;
+  const iU=c>='A'&&c<='Z',iL=c>='a'&&c<='z',iN=c>='0'&&c<='9';
+  if(s===0){if(iU)return cp(SU[u]);if(iL)return cp(SL[l]);}
+  else if(s===1){if(iU)return cp(0x1D4D0+u);if(iL)return cp(0x1D4EA+l);}
+  else if(s===2){if(iU)return cp(DU[u]);if(iL)return cp(0x1D552+l);}
+  else if(s===3){if(iU)return cp(FU[u]);if(iL)return cp(0x1D51E+l);}
+  else if(s===4){if(iU)return cp(0x1D670+u);if(iL)return cp(0x1D68A+l);if(iN)return cp(0x1D7F6+c.charCodeAt(0)-48);}
+  else if(s===5){if(iU)return cp(0x1D608+u);if(iL)return cp(0x1D622+l);}
+  else if(s===6){if(iU)return cp(0xFF21+u);if(iL)return cp(0xFF41+l);}
+  else if(s===7)return c+'\u0303';
+  else if(s===8)return c+'\u0332';
+  else if(s===9)return c+'\u0333';
+  else if(s===10){if(iU)return cp(0x1D400+u);if(iL)return cp(0x1D41A+l);}
+  else if(s===11){if(iU)return cp(0x1D434+u);if(iL)return cp(0x1D44E+l);}
+  else if(s===12){if(iU)return cp(0x1D468+u);if(iL)return cp(0x1D482+l);}
+  else if(s===13){if(iU)return BU[u]||c;if(iL)return BL[l]||c;}
+  else if(s===14){if(iU)return['🄰','🄱','🄲','🄳','🄴','🄵','🄶','🄷','🄸','🄹','🄺','🄻','🄼','🄽','🄾','🄿','🅀','🅁','🅂','🅃','🅄','🅅','🅆','🅇','🅈','🅉'][u]||c;}
+  return c;
+}
+function conv(t,s){return t.split('').map(c=>mc(c,s)).join('');}
+function applyEff(t,e){
+  if(e==='none')return t;
+  if(e==='reverse')return t.split('').reverse().join('');
+  if(e==='flip')return t.split('').map(c=>FM[c.toLowerCase()]||c).reverse().join('');
+  if(e==='spaces')return t.split('').join(' ');
+  if(e==='zalgo'){const z=['̴','̵','̶','̷','̸'];return t.split('').map(c=>{if(c===' ')return c;let r=c;for(let i=0;i<Math.floor(Math.random()*3)+1;i++)r+=z[Math.floor(Math.random()*z.length)];return r;}).join('');}
+  if(e==='bubble')return t.split('').map(c=>{const u=c.charCodeAt(0)-65,l=c.charCodeAt(0)-97;if(c>='A'&&c<='Z')return BU[u]||c;if(c>='a'&&c<='z')return BL[l]||c;return c;}).join('');
+  if(e==='small')return t.split('').map(c=>SM[c]||c).join('');
+  if(e==='wide')return t.split('').map(c=>{const u=c.charCodeAt(0)-65,l=c.charCodeAt(0)-97;if(c>='A'&&c<='Z')return cp(0xFF21+u);if(c>='a'&&c<='z')return cp(0xFF41+l);return c;}).join('');
+  return t;
+}
+const STYLES=[
+  {n:'Script',e:'𝒮',i:0},{n:'Bold Script',e:'𝓑',i:1},{n:'Double-struck',e:'𝔻',i:2},{n:'Fraktur',e:'𝔉',i:3},
+  {n:'Monospace',e:'𝙼',i:4},{n:'Italic',e:'𝘐',i:5},{n:'Full Width',e:'Ａ',i:6},{n:'Tilde',e:'Ã',i:7},
+  {n:'Underline',e:'A̲',i:8},{n:'Double UL',e:'A̳',i:9},{n:'Bold',e:'𝐁',i:10},{n:'Bold Italic',e:'𝑩',i:11},
+  {n:'Bold Italic 2',e:'𝒊',i:12},{n:'Bubble',e:'Ⓑ',i:13},{n:'Square',e:'🄰',i:14},
+];
+let aStyle=0,curEff='none',cBg='#faf7f2',sigColor='#1a1209',wordStyles={},uSty='plain',aPlat='ig',aBgV='#faf7f2',aTimer=null,aIdx=0;
+let hist=[],favs=[],bioRows=[],lastBRow=-1,curCat='All';
+window.onload=()=>{
+  try{hist=JSON.parse(localStorage.getItem('cc_h')||'[]');}catch(e){hist=[];}
+  try{favs=JSON.parse(localStorage.getItem('cc_f')||'[]');}catch(e){favs=[];}
+  const t=localStorage.getItem('cc_t')||'light';
+  if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.getElementById('themeBtn').textContent='☀️';}
+  rPills();
+  document.getElementById('mainInput').addEventListener('input',()=>{uCC();rOut();drawC();uPlat();});
+  rOut();drawC();showPlat('ig',document.querySelector('.psec .pill'));
+  rSigs();rToks();rUrdu();initBio();initCaps();rAnim();
+};
+function saveD(){localStorage.setItem('cc_h',JSON.stringify(hist));localStorage.setItem('cc_f',JSON.stringify(favs));}
+function uCC(){const v=document.getElementById('mainInput').value;document.getElementById('cc').textContent=v.length+'/300';}
+function setEx(t){document.getElementById('mainInput').value=t;uCC();rOut();drawC();uPlat();}
+function getP(){return applyEff(document.getElementById('mainInput').value||'Hello World',curEff);}
+function setEff(e,btn){curEff=e;document.querySelectorAll('#effRow .pill').forEach(b=>b.classList.remove('active'));btn.classList.add('active');rOut();drawC();}
+function rPills(){document.getElementById('stylePills').innerHTML=STYLES.map((s,i)=>`<button class="pill ${i===aStyle?'active':''}" onclick="aStyle=${i};rPills();rOut();drawC();">${s.e} ${s.n}</button>`).join('');}
+function rOut(){
+  const txt=getP();
+  document.getElementById('outputGrid').innerHTML=STYLES.map((s,i)=>{
+    const out=conv(txt,s.i),iF=favs.some(f=>f.txt===out);
+    return`<div class="oc ${i===aStyle?'ft':''}"><div style="flex:1"><div class="oct">${out}</div><div class="ocn">${s.n}</div></div><div class="oca"><button class="fb2 ${iF?'on':''}" onclick="tFav('${encodeURIComponent(out)}','${s.n}',this)">${iF?'★':'☆'}</button><button class="btn sm" onclick="doCopy('${encodeURIComponent(out)}','${s.n}',this)">📋 Copy</button></div></div>`;
+  }).join('');
+}
+function doCopy(enc,name,btn){
+  const txt=decodeURIComponent(enc);
+  navigator.clipboard.writeText(txt).then(()=>{btn.textContent='✓';btn.classList.add('cop');setTimeout(()=>{btn.textContent='📋 Copy';btn.classList.remove('cop');},2000);showToast('✓ Copied — '+name);addH(txt,name);});
+}
+function copyAll(){navigator.clipboard.writeText(STYLES.map(s=>s.n+': '+conv(getP(),s.i)).join('\n')).then(()=>showToast('All 15 styles copied!'));}
+function shareTxt(){const out=conv(getP(),aStyle);if(navigator.share)navigator.share({title:'CursiveCraft',text:out,url:'https://cheerful-gingersnap-596d5a.netlify.app/'}).catch(()=>{});else navigator.clipboard.writeText(out).then(()=>showToast('Text copied!'));}
+function shareApp(){if(navigator.share)navigator.share({title:'CursiveCraft',url:'https://cheerful-gingersnap-596d5a.netlify.app/'}).catch(()=>{});else navigator.clipboard.writeText('https://cheerful-gingersnap-596d5a.netlify.app/').then(()=>showToast('Link copied!'));}
+function tFav(enc,name,btn){
+  const txt=decodeURIComponent(enc),idx=favs.findIndex(f=>f.txt===txt);
+  if(idx>-1){favs.splice(idx,1);btn.textContent='☆';btn.classList.remove('on');showToast('Removed');}
+  else{favs.unshift({txt,name,date:new Date().toLocaleDateString()});btn.textContent='★';btn.classList.add('on');showToast('★ Saved!');}
+  saveD();
+}
+function rFavs(){
+  const el=document.getElementById('favGrid');
+  if(!favs.length){el.innerHTML='<div class="empty"><div class="em">★</div><p>No saved items.<br>Click ☆ on any style to save.</p></div>';return;}
+  el.innerHTML=favs.map((f,i)=>`<div class="li2"><div style="flex:1"><div class="lt">${f.txt}</div><div class="lm">${f.name} · ${f.date}</div></div><button class="btn sm" onclick="navigator.clipboard.writeText(decodeURIComponent('${encodeURIComponent(f.txt)}')).then(()=>showToast('Copied!'))">📋</button><button class="btn sm" style="color:var(--rust)" onclick="favs.splice(${i},1);saveD();rFavs();">✕</button></div>`).join('');
+}
+// CANVAS
+function setBg(el,bg){document.querySelectorAll('#bgOs .bgo').forEach(x=>x.classList.remove('active'));el.classList.add('active');cBg=bg;drawC();}
+const GRADS={gold:['#c9962a','#e8c96a'],rose:['#f472b6','#fb7185'],sky:['#38bdf8','#818cf8'],forest:['#4a6741','#6b9e61'],night:['#1e1b4b','#312e81'],fire:['#7f1d1d','#dc2626'],teal:['#134e4a','#0d9488']};
+function fillBg(ctx,bg,W,H){
+  if(bg.startsWith('grad-')){const g=ctx.createLinearGradient(0,0,W,H);const[c1,c2]=GRADS[bg.replace('grad-','')];g.addColorStop(0,c1);g.addColorStop(1,c2);ctx.fillStyle=g;}
+  else ctx.fillStyle=bg;
+  ctx.fillRect(0,0,W,H);
+}
+function drawC(){
+  const cv=document.getElementById('eC'),ctx=cv.getContext('2d');
+  const txt=getP()||'Hello World',sz=parseInt(document.getElementById('fontSize').value);
+  document.getElementById('fsv').textContent=sz;
+  const si=parseInt(document.getElementById('cSty').value),tc=document.getElementById('textColor').value;
+  const W=parseInt(document.getElementById('cW').value),H=Math.round(W*.35);
+  cv.width=W;cv.height=H;fillBg(ctx,cBg,W,H);
+  ctx.save();ctx.globalAlpha=.06;ctx.strokeStyle=tc;ctx.lineWidth=1;
+  for(let i=0;i<4;i++){ctx.beginPath();ctx.arc(W*.07+i*22,H*.5,65+i*15,0,Math.PI*2);ctx.stroke();}
+  ctx.restore();
+  ctx.font=`${sz}px serif`;ctx.fillStyle=tc;ctx.textAlign='center';ctx.textBaseline='middle';
+  const out=conv(txt,si),mW=W-80;let lines=[],line='';
+  out.split(' ').forEach(w=>{const t=line?line+' '+w:w;if(ctx.measureText(t).width>mW&&line){lines.push(line);line=w;}else line=t;});
+  if(line)lines.push(line);
+  const lh=sz*1.4,tH2=lines.length*lh,sY=H/2-tH2/2+lh/2;
+  lines.forEach((l,i)=>ctx.fillText(l,W/2,sY+i*lh));
+  ctx.font='10px sans-serif';ctx.fillStyle=tc;ctx.globalAlpha=.2;ctx.fillText('CursiveCraft',W-52,H-10);
+}
+function dlC(fmt){drawC();const a=document.createElement('a');a.download='cursivecraft.'+fmt;a.href=document.getElementById('eC').toDataURL(fmt==='jpg'?'image/jpeg':'image/png',.95);a.click();showToast('Downloaded!');}
+function cpImg(){drawC();document.getElementById('eC').toBlob(b=>navigator.clipboard.write([new ClipboardItem({'image/png':b})]).then(()=>showToast('Image copied!')));}
+// PLATFORM
+function showPlat(p,btn){aPlat=p;document.querySelectorAll('.psec .pill').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');uPlat();}
+function uPlat(){
+  const out=conv(getP(),aStyle),el=document.getElementById('platMock');
+  if(aPlat==='ig'){el.innerHTML=`<div class="ig-m"><div class="ig-h"><div class="ig-a">✦</div><div><div class="ig-u">cursivecraft_user</div><div class="ig-s"><div class="ig-st"><span>142</span>posts</div><div class="ig-st"><span>8.4K</span>followers</div><div class="ig-st"><span>512</span>following</div></div></div></div><div class="ig-b">✨ Creative soul<br><span class="ig-bt">${out}</span><br>🌿 Pakistan 🇵🇰</div><div class="ig-bs"><div class="ig-bn ig-bp">Follow</div><div class="ig-bn">Message</div></div></div>`;}
+  else if(aPlat==='tw'){el.innerHTML=`<div class="tw-m"><div class="tw-c"></div><div class="tw-a">✦</div><div class="tw-i"><div class="tw-n">${out}</div><div class="tw-h">@cursivecraft</div><div class="tw-b">✨ Creative · Pakistan 🇵🇰</div></div></div>`;}
+  else if(aPlat==='tt'){el.innerHTML=`<div style="display:flex;justify-content:center;padding:1rem"><div class="tt-m"><div class="tt-bg"><div class="tt-u">${out}</div><div class="tt-bi">✨ Daily content 🌙</div></div><div class="tt-as"><div class="tt-ac"><div class="tt-ai">♥</div><span>24K</span></div><div class="tt-ac"><div class="tt-ai">💬</div><span>142</span></div><div class="tt-ac"><div class="tt-ai">↗</div><span>Share</span></div></div></div></div>`;}
+  else{el.innerHTML=`<div class="fb-m"><div class="fb-cv"></div><div class="fb-av">✦</div><div class="fb-in"><div class="fb-nm">${out}</div><div class="fb-bi">✨ Creative soul · Pakistan 🇵🇰</div></div></div>`;}
+}
+// BIO BUILDER
+const BIO_TPLS=[
+  {tag:'Aesthetic',lines:[{t:'✨ dreaming in cursive',s:0},{t:'🌙 chasing golden hours',s:1},{t:'🌿 Pakistan 🇵🇰',s:0}]},
+  {tag:'Motivational',lines:[{t:'💪 Building my dreams',s:1},{t:'✦ One day at a time',s:0},{t:'🌟 Never give up',s:3}]},
+  {tag:'Creator',lines:[{t:'🎨 Content Creator',s:1},{t:'📸 Photography & Art',s:0},{t:'✦ DM for collabs',s:5}]},
+  {tag:'Minimalist',lines:[{t:'✦ less is more',s:0},{t:'🌿 living simply',s:5}]},
+  {tag:'Islamic',lines:[{t:'Alhamdulillah ✦',s:1},{t:'Trust Allahs plan 🌙',s:0},{t:'Pakistan 🇵🇰',s:5}]},
+  {tag:'Love',lines:[{t:'💜 spreading love always',s:0},{t:'✦ kindness is free',s:1},{t:'🌸 be the reason someone smiles',s:5}]},
+  {tag:'Student',lines:[{t:'📚 Student · Dreamer',s:0},{t:'✦ Learning every day',s:1},{t:'🎯 Future is bright',s:5}]},
+  {tag:'Entrepreneur',lines:[{t:'💼 Entrepreneur',s:1},{t:'🚀 Building something great',s:0},{t:'📩 DMs open',s:3}]},
+];
+function initBio(){
+  BIO_TPLS.forEach(t=>{
+    const d=document.createElement('div');d.className='btpl';
+    d.innerHTML=`<div class="btag">${t.tag}</div>${t.lines.map(l=>conv(l.t,l.s)).join('\n')}`;
+    d.onclick=()=>loadBioTpl(t);
+    document.getElementById('bioTemplates').appendChild(d);
+  });
+  addBioRow();addBioRow();addBioRow();
+  document.getElementById('bioPreview').textContent='Your bio will appear here...';
+}
+function addBioRow(){
+  const idx=bioRows.length;bioRows.push({t:'',s:0});
+  const el=document.getElementById('bioRows');
+  const row=document.createElement('div');row.className='brow2';row.id='br'+idx;
+  row.innerHTML=`<input type="text" placeholder="Line ${idx+1}..." oninput="bioRows[${idx}].t=this.value;uBioPrev()" onfocus="lastBRow=${idx}" value="">
+  <select onchange="bioRows[${idx}].s=parseInt(this.value);uBioPrev()">${STYLES.map((s,i)=>`<option value="${i}">${s.n}</option>`).join('')}</select>
+  <button class="brd" onclick="delBRow(${idx})">✕</button>`;
+  el.appendChild(row);uBioPrev();
+}
+function delBRow(idx){
+  bioRows.splice(idx,1);rebuildBioRows();
+}
+function rebuildBioRows(){
+  const el=document.getElementById('bioRows');el.innerHTML='';
+  const saved=[...bioRows];bioRows=[];
+  saved.forEach(r=>{const i=bioRows.length;bioRows.push(r);
+    const row=document.createElement('div');row.className='brow2';row.id='br'+i;
+    row.innerHTML=`<input type="text" placeholder="Line ${i+1}..." oninput="bioRows[${i}].t=this.value;uBioPrev()" onfocus="lastBRow=${i}" value="${r.t}">
+    <select onchange="bioRows[${i}].s=parseInt(this.value);uBioPrev()">${STYLES.map((s,j)=>`<option value="${j}" ${r.s===j?'selected':''}>${s.n}</option>`).join('')}</select>
+    <button class="brd" onclick="delBRow(${i})">✕</button>`;
+    el.appendChild(row);
+  });
+  uBioPrev();
+}
+function uBioPrev(){
+  const lines=bioRows.map(r=>r.t?conv(r.t,r.s):'').filter(Boolean);
+  document.getElementById('bioPreview').textContent=lines.length?lines.join('\n'):'Your bio will appear here...';
+}
+function insSep(sep){
+  if(lastBRow>=0&&lastBRow<bioRows.length){
+    bioRows[lastBRow].t+=sep;
+    const inp=document.querySelector('#br'+lastBRow+' input');
+    if(inp)inp.value=bioRows[lastBRow].t;
+    uBioPrev();
+  }else showToast('Click a bio line first!');
+}
+function loadBioTpl(t){
+  bioRows=[];document.getElementById('bioRows').innerHTML='';
+  t.lines.forEach(l=>{const i=bioRows.length;bioRows.push({t:l.t,s:l.s});
+    const el=document.getElementById('bioRows');
+    const row=document.createElement('div');row.className='brow2';row.id='br'+i;
+    row.innerHTML=`<input type="text" value="${l.t}" oninput="bioRows[${i}].t=this.value;uBioPrev()" onfocus="lastBRow=${i}">
+    <select onchange="bioRows[${i}].s=parseInt(this.value);uBioPrev()">${STYLES.map((s,j)=>`<option value="${j}" ${l.s===j?'selected':''}>${s.n}</option>`).join('')}</select>
+    <button class="brd" onclick="delBRow(${i})">✕</button>`;
+    el.appendChild(row);
+  });
+  uBioPrev();showToast('Template loaded!');
+}
+function copyBio(){const txt=document.getElementById('bioPreview').textContent;if(txt==='Your bio will appear here...')return showToast('Add lines first!');navigator.clipboard.writeText(txt).then(()=>showToast('✓ Bio copied!'));}
+function shareBio(){const txt=document.getElementById('bioPreview').textContent;if(navigator.share)navigator.share({text:txt}).catch(()=>{});else navigator.clipboard.writeText(txt).then(()=>showToast('Bio copied!'));}
+function clearBio(){bioRows=[];document.getElementById('bioRows').innerHTML='';addBioRow();addBioRow();uBioPrev();}
+// EMOJIS
+document.addEventListener('DOMContentLoaded',()=>{
+  document.querySelectorAll('.be').forEach(e=>{e.onclick=()=>{if(lastBRow>=0&&lastBRow<bioRows.length){bioRows[lastBRow].t+=e.textContent;const inp=document.querySelector('#br'+lastBRow+' input');if(inp)inp.value=bioRows[lastBRow].t;uBioPrev();}else showToast('Click a bio line first!');};});
+});
+// CAPTIONS
+const CAPS=[
+  {cat:'Motivational',t:'𝒻𝑜𝓁𝓁𝑜𝓌 𝓎𝑜𝓊𝓇 𝒹𝓇𝑒𝒶𝓂𝓈 ✨'},{cat:'Motivational',t:'𝒷𝑒 𝓎𝑜𝓊𝓇 𝑜𝓌𝓃 𝓈𝓊𝓃𝓈𝒽𝒾𝓃𝑒 ☀️'},{cat:'Motivational',t:'𝓈𝓉𝒶𝓇𝓉 𝓌𝒽𝑒𝓇𝑒 𝓎𝑜𝓊 𝒶𝓇𝑒 💫'},{cat:'Motivational',t:'𝒹𝑜 𝒾𝓉 𝓌𝒾𝓉𝒽 𝒶𝓁𝓁 𝓎𝑜𝓊𝓇 𝒽𝑒𝒶𝓇𝓉 💜'},{cat:'Motivational',t:'𝓁𝒾𝓉𝓉𝓁𝑒 𝓅𝓇𝑜𝑔𝓇𝑒𝓈𝓈 𝑒𝓋𝑒𝓇𝓎 𝒹𝒶𝓎 🌱'},{cat:'Motivational',t:'𝓉𝒽𝑒 𝑜𝓃𝓁𝓎 𝓌𝒶𝓎 𝒾𝓈 𝓉𝒽𝓇𝑜𝓊𝑔𝒽 🌿'},
+  {cat:'Love',t:'𝓁𝑜𝓋𝑒 𝒾𝓈 𝓉𝒽𝑒 𝒶𝓃𝓈𝓌𝑒𝓇 ♡'},{cat:'Love',t:'𝓎𝑜𝓊 𝒶𝓇𝑒 𝓂𝓎 𝒻𝒶𝓋𝑜𝓊𝓇𝒾𝓉𝑒 𝒽𝑒𝓁𝓁𝑜 💕'},{cat:'Love',t:'𝒻𝒶𝓁𝓁𝒾𝓃𝑔 𝒻𝑜𝓇 𝓎𝑜𝓊 𝑒𝓋𝑒𝓇𝓎 𝒹𝒶𝓎 🌸'},{cat:'Love',t:'𝓎𝑜𝓊 𝒶𝓇𝑒 𝓂𝓎 𝒸𝒶𝓁𝓂 🌊'},{cat:'Love',t:'𝓁𝑜𝓋𝑒 𝓌𝒾𝓉𝒽𝑜𝓊𝓉 𝓁𝒾𝓂𝒾𝓉𝓈 ∞'},
+  {cat:'Aesthetic',t:'𝓈𝑜𝒻𝓉 𝓁𝒾𝑔𝒽𝓉𝓈 𝒶𝓃𝒹 𝑔𝑜𝓁𝒹𝑒𝓃 𝒽𝑜𝓊𝓇𝓈 🌙'},{cat:'Aesthetic',t:'𝒷𝓁𝑜𝑜𝓂 𝓌𝒽𝑒𝓇𝑒 𝓎𝑜𝓊 𝒶𝓇𝑒 𝓅𝓁𝒶𝓃𝓉𝑒𝒹 🌸'},{cat:'Aesthetic',t:'𝒸𝑜𝒻𝒻𝑒𝑒 𝒶𝓃𝒹 𝒸𝒶𝓁𝓂 ☕'},{cat:'Aesthetic',t:'𝓈𝓁𝑜𝓌 𝓁𝒾𝒻𝑒 · 𝒹𝑒𝑒𝓅 𝒻𝑒𝑒𝓁𝒾𝓃𝑔𝓈 🍃'},{cat:'Aesthetic',t:'𝓌𝒾𝓁𝒹 𝒻𝓁𝑜𝓌𝑒𝓇 𝑒𝓃𝑒𝓇𝑔𝓎 🌻'},{cat:'Aesthetic',t:'𝓁𝒾𝓋𝒾𝓃𝑔 𝓈𝓁𝑜𝓌𝓁𝓎 𝒶𝓃𝒹 𝓈𝓌𝑒𝑒𝓉𝓁𝓎 🌿'},
+  {cat:'Birthday',t:'𝒽𝒶𝓅𝓅𝓎 𝒷𝒾𝓇𝓉𝒽𝒹𝒶𝓎 𝓉𝑜 𝓂𝑒 🎂✨'},{cat:'Birthday',t:'𝓃𝑒𝓌 𝓎𝑒𝒶𝓇 𝓃𝑒𝓌 𝓂𝑒 🎉'},{cat:'Birthday',t:'𝓁𝑒𝓉 𝓉𝒽𝑒 𝒶𝒹𝓋𝑒𝓃𝓉𝓊𝓇𝑒𝓈 𝒷𝑒𝑔𝒾𝓃 🎈'},{cat:'Birthday',t:'𝑔𝓇𝒶𝓉𝑒𝒻𝓊𝓁 𝒻𝑜𝓇 𝒶𝓃𝑜𝓉𝒽𝑒𝓇 𝓎𝑒𝒶𝓇 💫'},
+  {cat:'Travel',t:'𝓁𝑜𝓈𝓉 𝒾𝓃 𝓉𝒽𝑒 𝓇𝒾𝑔𝒽𝓉 𝒹𝒾𝓇𝑒𝒸𝓉𝒾𝑜𝓃 🗺️'},{cat:'Travel',t:'𝓌𝒶𝓃𝒹𝑒𝓇𝓁𝓊𝓈𝓉 𝒶𝓃𝒹 𝑔𝑜𝓁𝒹𝑒𝓃 𝒽𝑜𝓊𝓇𝓈 ✈️'},{cat:'Travel',t:'𝒶𝒹𝓋𝑒𝓃𝓉𝓊𝓇𝑒 𝒶𝓌𝒶𝒾𝓉𝓈 🌍'},{cat:'Travel',t:'𝓉𝒽𝑒 𝓌𝑜𝓇𝓁𝒹 𝒾𝓈 𝒶 𝒷𝑜𝑜𝓀 📖'},
+  {cat:'Islamic',t:'𝒶𝓁𝒽𝒶𝓂𝒹𝓊𝓁𝒾𝓁𝓁𝒶𝒽 𝒻𝑜𝓇 𝑒𝓋𝑒𝓇𝓎𝓉𝒽𝒾𝓃𝑔 🌙'},{cat:'Islamic',t:'𝓉𝓇𝓊𝓈𝓉 𝐴𝓁𝓁𝒶𝒽𝓈 𝓅𝓁𝒶𝓃 ✦'},{cat:'Islamic',t:'𝓈𝒶𝒷𝓇 𝒾𝓈 𝒷𝑒𝒶𝓊𝓉𝒾𝒻𝓊𝓁 🌿'},{cat:'Islamic',t:'𝒷𝑒 𝓀𝒾𝓃𝒹 𝒶𝓁𝓌𝒶𝓎𝓈 💜'},{cat:'Islamic',t:'𝒟𝓊𝒶 𝒾𝓈 𝓉𝒽𝑒 𝓌𝑒𝒶𝓅𝑜𝓃 𝑜𝒻 𝓉𝒽𝑒 𝒷𝑒𝓁𝒾𝑒𝓋𝑒𝓇 🤲'},
+  {cat:'Nature',t:'𝒻𝒾𝓃𝒹 𝓂𝑒 𝓌𝒽𝑒𝓇𝑒 𝓉𝒽𝑒 𝓌𝒾𝓁𝒹 𝓉𝒽𝒾𝓃𝑔𝓈 𝑔𝓇𝑜𝓌 🌿'},{cat:'Nature',t:'𝒷𝑒𝓉𝓌𝑒𝑒𝓃 𝑒𝓋𝑒𝓇𝓎 𝓁𝑒𝒶𝒻 🍃'},{cat:'Nature',t:'𝓈𝓊𝓃𝓈𝑒𝓉𝓈 𝒶𝓃𝒹 𝓈𝑒𝒶𝓈 🌊'},{cat:'Nature',t:'𝓈𝒽𝑒 𝓌𝒶𝓁𝓀𝑒𝒹 𝓌𝒾𝓉𝒽 𝓉𝒽𝑒 𝓈𝓉𝒶𝓇𝓈 🌟'},
+  {cat:'Pakistan',t:'𝒫𝒶𝓀𝒾𝓈𝓉𝒶𝓃 𝓏𝒾𝓃𝒹𝒶𝒷𝒶𝒹 🇵🇰💚'},{cat:'Pakistan',t:'𝓅𝓇𝑜𝓊𝒹 𝓅𝒶𝓀𝒾𝓈𝓉𝒶𝓃𝒾 🌙⭐'},{cat:'Pakistan',t:'𝒹𝒾𝓁 𝒹𝒾𝓁 𝒫𝒶𝓀𝒾𝓈𝓉𝒶𝓃 💚'},{cat:'Pakistan',t:'𝒷𝑜𝓇𝓃 𝓉𝑜 𝓈𝒽𝒾𝓃𝑒 🇵🇰✨'},
+  {cat:'WhatsApp',t:'𝓈𝒾𝓁𝑒𝓃𝒸𝑒 𝒾𝓈 𝑔𝑜𝓁𝒹 🌟'},{cat:'WhatsApp',t:'𝒷𝑒 𝓉𝒽𝑒 𝓇𝑒𝒶𝓈𝑜𝓃 𝓈𝑜𝓂𝑒𝑜𝓃𝑒 𝓈𝓂𝒾𝓁𝑒𝓈 😊'},{cat:'WhatsApp',t:'𝒶𝓁𝓌𝒶𝓎𝓈 𝑔𝓇𝒶𝓉𝑒𝒻𝓊𝓁 🙏'},{cat:'WhatsApp',t:'𝒷𝑒𝓈𝓎 𝒷𝑒𝒾𝓃𝑔 𝑔𝓇𝑒𝒶𝓉 💪'},
+  {cat:'Funny',t:'𝓃𝒶𝓅 𝓆𝓊𝑒𝑒𝓃 👑😴'},{cat:'Funny',t:'𝒸𝒶𝒻𝒻𝑒𝒾𝓃𝑒 𝒶𝓃𝒹 𝒻𝓊𝓃𝒸𝓉𝒾𝑜𝓃𝒾𝓃𝑔 ☕😅'},{cat:'Funny',t:'𝓌𝒾𝒻𝒾 𝒶𝓃𝒹 𝒸𝒽𝒾𝓁𝓁 📶😂'},{cat:'Funny',t:'𝓅𝓇𝑜𝒻𝑒𝓈𝓈𝒾𝑜𝓃𝒶𝓁 𝓅𝓇𝑜𝒸𝓇𝒶𝓈𝓉𝒾𝓃𝒶𝓉𝑜𝓇 😜'},
+];
+let curCat2='All';
+function initCaps(){
+  const cats=['All',...new Set(CAPS.map(c=>c.cat))];
+  document.getElementById('capCats').innerHTML=cats.map(c=>`<button class="ccat ${c==='All'?'active':''}" onclick="setCat('${c}',this)">${c}</button>`).join('');
+  rCaps();
+}
+function setCat(c,btn){curCat2=c;document.querySelectorAll('.ccat').forEach(x=>x.classList.remove('active'));btn.classList.add('active');rCaps();}
+function rCaps(){
+  const q=(document.getElementById('capSearch').value||'').toLowerCase();
+  const filtered=CAPS.filter(c=>(curCat2==='All'||c.cat===curCat2)&&(!q||c.t.toLowerCase().includes(q)||c.cat.toLowerCase().includes(q)));
+  document.getElementById('capGrid').innerHTML=filtered.length?filtered.map(c=>`<div class="ccard"><div class="ctag">${c.cat}</div><div class="ctxt">${c.t}</div><div class="brow"><button class="btn sm pri" onclick="navigator.clipboard.writeText(this.closest('.ccard').querySelector('.ctxt').textContent).then(()=>showToast('Caption copied!'))">📋 Copy</button><button class="btn sm" onclick="document.getElementById('mainInput').value=this.closest('.ccard').querySelector('.ctxt').textContent;showPage('generator');showToast('Loaded in generator!')">Edit →</button></div></div>`).join(''):'<div class="empty"><div class="em">🔍</div><p>No captions found.</p></div>';
+}
+// ANIMATED
+let aBg2='#faf7f2',aFrameTimer=null,aCharIdx=0;
+function setABg(el,bg){document.querySelectorAll('#aBgOs .bgo').forEach(x=>x.classList.remove('active'));el.classList.add('active');aBg2=bg;rAnim();}
+function rAnim(){stopAnim();aCharIdx=0;const cv=document.getElementById('aC'),ctx=cv.getContext('2d');fillBg(ctx,aBg2,cv.width,cv.height);}
+function startAnim(){
+  stopAnim();aCharIdx=0;
+  const cv=document.getElementById('aC'),ctx=cv.getContext('2d');
+  const W=cv.width,H=cv.height;
+  const si=parseInt(document.getElementById('aSty').value);
+  const sz=parseInt(document.getElementById('aSize').value);
+  const tc=document.getElementById('aColor').value;
+  const raw=document.getElementById('animInput').value||'Hello World';
+  const txt=conv(raw,si);
+  const chars=txt.split('');
+  const spd=parseInt(document.getElementById('aSpeed').value);
+  document.getElementById('aSpLbl').textContent=spd>130?'Fast':spd>70?'Medium':'Slow';
+  const delay=Math.round(220-spd);
+  function frame(){
+    fillBg(ctx,aBg2,W,H);
+    ctx.font=`${sz}px serif`;ctx.fillStyle=tc;ctx.textAlign='center';ctx.textBaseline='middle';
+    const cur=chars.slice(0,aCharIdx).join('');
+    const mW=W-80;let lines=[],line='';
+    cur.split(' ').forEach(w=>{const t=line?line+' '+w:w;if(ctx.measureText(t).width>mW&&line){lines.push(line);line=w;}else line=t;});
+    if(line)lines.push(line);
+    const lh=sz*1.4,tH=lines.length*lh,sY=H/2-tH/2+lh/2;
+    lines.forEach((l,i)=>ctx.fillText(l,W/2,sY+i*lh));
+    if(aCharIdx<chars.length){ctx.globalAlpha=Math.sin(Date.now()/200)>.2?1:0;const ll=lines[lines.length-1]||'';const lw=ctx.measureText(ll).width;ctx.fillRect(W/2+lw/2+3,sY+(lines.length-1)*lh-sz*.4,2.5,sz*.8);ctx.globalAlpha=1;}
+    if(aCharIdx<chars.length){aCharIdx++;aFrameTimer=setTimeout(frame,delay);}
+  }
+  frame();
+}
+function stopAnim(){if(aFrameTimer){clearTimeout(aFrameTimer);aFrameTimer=null;}}
+function resetAnim(){stopAnim();aCharIdx=0;const cv=document.getElementById('aC'),ctx=cv.getContext('2d');fillBg(ctx,aBg2,cv.width,cv.height);}
+function dlFrame(){const cv=document.getElementById('aC'),a=document.createElement('a');a.download='cursivecraft-frame.png';a.href=cv.toDataURL('image/png',.95);a.click();showToast('Frame downloaded!');}
+// SIGNATURES
+const SIGS=[
+  {n:'Classic',d:(c,n,W,H,cl)=>{c.font=`italic ${Math.min(H*.55,60)}px 'Cormorant Garamond',Georgia,serif`;c.fillStyle=cl;c.textAlign='center';c.textBaseline='middle';c.fillText(n,W/2,H*.46);sln(c,W,H,cl,.2,.8,.72,1.5);}},
+  {n:'Bold Script',d:(c,n,W,H,cl)=>{c.font=`bold italic ${Math.min(H*.5,55)}px Georgia,serif`;c.fillStyle=cl;c.textAlign='center';c.textBaseline='middle';c.fillText(n,W/2,H*.44);sln(c,W,H,cl,.15,.85,.72,2);sln(c,W,H,cl,.2,.8,.78,1);}},
+  {n:'Minimal',d:(c,n,W,H,cl)=>{c.font=`300 ${Math.min(H*.45,50)}px 'Cormorant Garamond',Georgia,serif`;c.fillStyle=cl;c.textAlign='center';c.textBaseline='middle';c.fillText(n,W/2,H/2);[W*.3,W*.5,W*.7].forEach(x=>{c.beginPath();c.arc(x,H*.8,2.5,0,Math.PI*2);c.fill();});}},
+  {n:'Swash',d:(c,n,W,H,cl)=>{c.font=`italic ${Math.min(H*.52,56)}px 'Playfair Display',Georgia,serif`;c.fillStyle=cl;c.textAlign='center';c.textBaseline='middle';c.fillText(n,W/2,H/2);c.strokeStyle=cl;c.lineWidth=1.5;c.beginPath();c.moveTo(W*.1,H*.78);c.bezierCurveTo(W*.3,H*.68,W*.7,H*.88,W*.9,H*.72);c.stroke();}},
+  {n:'Long Line',d:(c,n,W,H,cl)=>{c.font=`italic ${Math.min(H*.48,52)}px Georgia,serif`;c.fillStyle=cl;c.textAlign='center';c.textBaseline='middle';c.fillText(n,W/2,H*.43);sln(c,W,H,cl,.05,.95,.74,2);}},
+  {n:'Ornate',d:(c,n,W,H,cl)=>{c.font=`italic ${Math.min(H*.44,48)}px Georgia,serif`;c.fillStyle=cl;c.textAlign='center';c.textBaseline='middle';c.fillText(n,W/2,H/2);sln(c,W,H,cl,.15,.85,.78,1);c.font='13px serif';c.fillText('✦',W/2,H*.88);}},
+  {n:'Simple',d:(c,n,W,H,cl)=>{c.font=`${Math.min(H*.5,54)}px 'Cormorant Garamond',Georgia,serif`;c.fillStyle=cl;c.textAlign='center';c.textBaseline='middle';c.fillText(n,W/2,H/2);}},
+  {n:'Elevated',d:(c,n,W,H,cl)=>{c.font=`italic bold ${Math.min(H*.38,42)}px Georgia,serif`;c.fillStyle=cl;c.textAlign='center';c.textBaseline='middle';c.fillText(n.toUpperCase(),W/2,H/2);sln(c,W,H,cl,.1,.9,.35,1);sln(c,W,H,cl,.1,.9,.72,1);}},
+  {n:'Shadow',d:(c,n,W,H,cl)=>{c.save();c.globalAlpha=.1;c.font=`italic ${Math.min(H*.7,76)}px Georgia,serif`;c.fillStyle=cl;c.textAlign='center';c.textBaseline='middle';c.fillText(n,W/2+3,H/2+3);c.restore();c.font=`italic ${Math.min(H*.55,60)}px Georgia,serif`;c.fillStyle=cl;c.textAlign='center';c.textBaseline='middle';c.fillText(n,W/2,H/2);}},
+  {n:'Double Stroke',d:(c,n,W,H,cl)=>{c.strokeStyle=cl;c.lineWidth=4;c.font=`italic ${Math.min(H*.52,56)}px Georgia,serif`;c.textAlign='center';c.textBaseline='middle';c.strokeText(n,W/2,H*.46);c.fillStyle=cl;c.fillText(n,W/2,H*.46);sln(c,W,H,cl,.2,.8,.72,1.5);}},
+];
+function sln(c,W,H,cl,x1,x2,y,lw){c.strokeStyle=cl;c.lineWidth=lw;c.beginPath();c.moveTo(W*x1,H*y);c.lineTo(W*x2,H*y);c.stroke();}
+function setSigC(col,btn){sigColor=col;document.querySelectorAll('.cdot').forEach(x=>x.classList.remove('active'));btn.classList.add('active');rSigs();}
+function rSigs(){
+  const name=document.getElementById('sigInput').value||'Your Name';
+  document.getElementById('sigGrid').innerHTML=SIGS.map((s,i)=>`<div class="scard"><canvas id="sc${i}" width="210" height="74"></canvas><div class="scn">${s.n}</div><div class="sacts"><button class="btn sm" onclick="dlSig(${i},'${encodeURIComponent(name)}')">⬇ PNG</button><button class="btn sm" onclick="cpSig(${i})">📋</button></div></div>`).join('');
+  setTimeout(()=>SIGS.forEach((s,i)=>{const c=document.getElementById('sc'+i);if(!c)return;const ctx=c.getContext('2d');ctx.clearRect(0,0,210,74);s.d(ctx,name,210,74,sigColor);}),50);
+}
+function dlSig(i,enc){
+  const name=decodeURIComponent(enc);
+  const big=document.createElement('canvas');big.width=520;big.height=180;
+  const ctx=big.getContext('2d');
+  ctx.fillStyle=document.documentElement.getAttribute('data-theme')==='dark'?'#141210':'#faf7f2';
+  ctx.fillRect(0,0,520,180);SIGS[i].d(ctx,name,520,180,sigColor);
+  const a=document.createElement('a');a.download=`sig-${SIGS[i].n}.png`;a.href=big.toDataURL();a.click();showToast('Downloaded!');
+}
+function cpSig(i){document.getElementById('sc'+i).toBlob(b=>navigator.clipboard.write([new ClipboardItem({'image/png':b})]).then(()=>showToast('Signature copied!')));}
+// WORD MIX
+function rToks(){
+  const txt=document.getElementById('mixInput').value;
+  const parts=txt.split(/(\s+)/);
+  const el=document.getElementById('wordToks');el.innerHTML='';let wi=0;
+  parts.forEach(w=>{
+    if(/^\s+$/.test(w)||!w){el.innerHTML+='<span style="width:7px;display:inline-block"></span>';return;}
+    const mi=wi++;
+    if(wordStyles[mi]===undefined)wordStyles[mi]=0;
+    const out=conv(w,wordStyles[mi]);
+    const div=document.createElement('div');div.className='wt';
+    div.innerHTML=`<span class="wtt">${out}</span><span class="wts">${STYLES[wordStyles[mi]].n}</span><div class="wsp" id="wsp${mi}">${STYLES.map((s,si)=>`<div class="wspo" onclick="setWS(${mi},${si},event)">${s.e} ${s.n}</div>`).join('')}</div>`;
+    div.onclick=(e)=>{if(e.target.closest('.wspo'))return;document.querySelectorAll('.wsp').forEach(p=>p.classList.remove('open'));div.querySelector('.wsp').classList.toggle('open');};
+    el.appendChild(div);
+  });
+  uMixP();
+  setTimeout(()=>{document.addEventListener('click',e=>{if(!e.target.closest('.wt'))document.querySelectorAll('.wsp').forEach(p=>p.classList.remove('open'));},{once:true});},10);
+}
+function setWS(wi,si,e){e.stopPropagation();wordStyles[wi]=si;document.querySelectorAll('.wsp').forEach(p=>p.classList.remove('open'));rToks();}
+function uMixP(){const parts=document.getElementById('mixInput').value.split(/(\s+)/);let r='';let wi=0;parts.forEach(w=>{if(/^\s+$/.test(w)||!w){r+=' ';return;}r+=conv(w,wordStyles[wi]||0);wi++;});document.getElementById('mixPrev').textContent=r;}
+function cpMix(){navigator.clipboard.writeText(document.getElementById('mixPrev').textContent).then(()=>showToast('Copied!'));}
+function randMix(){const parts=document.getElementById('mixInput').value.split(/(\s+)/);let wi=0;parts.forEach(w=>{if(/^\s+$/.test(w)||!w)return;wordStyles[wi++]=Math.floor(Math.random()*STYLES.length);});rToks();showToast('Randomized!');}
+// URDU
+let uStyle2='plain';
+function setUSty(s,btn){uStyle2=s;document.querySelectorAll('.usty').forEach(x=>x.classList.remove('active'));btn.classList.add('active');rUrdu();}
+function rUrdu(){
+  const txt=document.getElementById('urduIn').value||'خوبصورت الفاظ';
+  const m={plain:txt,stars:'✦ '+txt+' ✦',gems:'◆ '+txt+' ◆',flowers:'❁ '+txt+' ❁',brackets:'《 '+txt+' 》',crowns:'♛ '+txt+' ♛',dots:'• '+txt+' •'};
+  document.getElementById('uOut').textContent=m[uStyle2]||txt;
+  document.getElementById('uOut2').textContent='﴾ '+txt+' ﴿';
+}
+function cpU(id){navigator.clipboard.writeText(document.getElementById(id).textContent).then(()=>showToast('Urdu copied!'));}
+// HISTORY
+function addH(txt,name){hist.unshift({txt,name,date:new Date().toLocaleDateString()});if(hist.length>100)hist.pop();saveD();}
+function rHist(){
+  const el=document.getElementById('histGrid');
+  if(!hist.length){el.innerHTML='<div class="empty"><div class="em">✍️</div><p>No history yet.</p></div>';return;}
+  el.innerHTML=hist.map((h,i)=>`<div class="li2"><div style="flex:1"><div class="lt">${h.txt}</div><div class="lm">${h.name} · ${h.date}</div></div><button class="btn sm" onclick="navigator.clipboard.writeText(decodeURIComponent('${encodeURIComponent(h.txt)}')).then(()=>showToast('Copied!'))">📋</button><button class="btn sm" style="color:var(--rust)" onclick="hist.splice(${i},1);saveD();rHist();">✕</button></div>`).join('');
+}
+// NAV
+const PAGES=['generator','biobuilder','captions','animated','signature','wordmix','urdu','favorites','history','about'];
+function showPage(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  document.querySelectorAll('.nt').forEach((x,i)=>x.classList.toggle('active',PAGES[i]===p));
+  if(p==='history')rHist();if(p==='favorites')rFavs();if(p==='signature')rSigs();
+  if(p==='animated')rAnim();
+  window.scrollTo(0,0);
+}
+// THEME
+function toggleTheme(){
+  const d=document.documentElement.getAttribute('data-theme')==='dark';
+  document.documentElement.setAttribute('data-theme',d?'light':'dark');
+  document.getElementById('themeBtn').textContent=d?'🌙':'☀️';
+  localStorage.setItem('cc_t',d?'light':'dark');
+  drawC();rSigs();
+}
+// TOAST
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+</script>
+</body>
+</html>
